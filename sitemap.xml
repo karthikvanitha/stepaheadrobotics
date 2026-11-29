@@ -1,40 +1,12 @@
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://stepaheadrobotics.com/</loc>
-  </url>
-
-  <url>
-    <loc>https://stepaheadrobotics.com/about.html</loc>
-  </url>
-
-  <url>
-    <loc>https://stepaheadrobotics.com/contact.html</loc>
-  </url>
-
-  <url>
-    <loc>https://stepaheadrobotics.com/courses.html</loc>
-  </url>
-
-  <url>
-    <loc>https://stepaheadrobotics.com/gallery.html</loc>
-  </url>
-
-  <url>
-    <loc>https://stepaheadrobotics.com/privacy-policy.html</loc>
-  </url>
-
-  <url>
-    <loc>https://stepaheadrobotics.com/refund-policy.html</loc>
-  </url>
-
-  <url>
-    <loc>https://stepaheadrobotics.com/robotics-projects.html</loc>
-  </url>
-
-  <url>
-    <loc>https://stepaheadrobotics.com/terms.html</loc>
-  </url>
-
+<url><loc>https://stepaheadrobotics.com/</loc></url>
+<url><loc>https://stepaheadrobotics.com/about.html</loc></url>
+<url><loc>https://stepaheadrobotics.com/contact.html</loc></url>
+<url><loc>https://stepaheadrobotics.com/courses.html</loc></url>
+<url><loc>https://stepaheadrobotics.com/gallery.html</loc></url>
+<url><loc>https://stepaheadrobotics.com/privacy-policy.html</loc></url>
+<url><loc>https://stepaheadrobotics.com/refund-policy.html</loc></url>
+<url><loc>https://stepaheadrobotics.com/robotics-projects.html</loc></url>
+<url><loc>https://stepaheadrobotics.com/terms.html</loc></url>
 </urlset>
