@@ -166,6 +166,12 @@ async function saveEnquiry(e){
   try{
     await fetch(GOOGLE_SHEETS_WEB_APP_URL,{method:'POST',mode:'no-cors',body:params});
     status.textContent='Enquiry submitted to Google Sheets. WhatsApp has not been opened.';
+    // Privacy-safe GA4 event: do not send names, contact details or form contents.
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'generate_lead',
+      lead_method: 'google_sheets'
+    });
     document.getElementById('studentEnquiryForm').reset();
   }catch(err){
     status.textContent='Could not submit to Google Sheets. Please check your connection and try again.';
@@ -179,6 +185,12 @@ function sendToWhatsApp(){
   const msg='Hello stepAheadRobotics team, I would like to enquire.\n\nStudent Name: '+details.studentName+'\nStudent Age: '+details.studentAge+'\nParent Name: '+details.parentName+'\nParent WhatsApp Number: '+details.parentWhatsApp+'\nParent Email: '+details.parentEmail+'\nInterested Course: '+details.course+'\nPreferred Level: '+details.level+'\nCountry / Time zone: '+(details.countryTimezone||'Not provided')+'\nMessage: '+(details.message||'Not provided');
   const whatsappUrl='https://wa.me/919663511160?text='+encodeURIComponent(msg);
   window.open(whatsappUrl,'_blank');
+  // Privacy-safe GA4 event: do not send names, contact details or form contents.
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'generate_lead',
+    lead_method: 'whatsapp'
+  });
   document.getElementById('formStatus').textContent='WhatsApp opened with your enquiry details. Please press Send in WhatsApp.';
 }
 </script>
