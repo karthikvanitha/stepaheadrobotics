@@ -108,6 +108,33 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
 @media(max-width:520px){.grid{grid-template-columns:1fr}.highlight{display:block}.robot{font-size:100px}}
 .robot img{width:350px;height:450px;object-fit:cover;border-radius:50%}
 .icon img{width:350px;height:150px;object-fit:contain;border-radius:8px;display:block}
+  .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    color: #1565c0;
+    white-space: nowrap;
+}
+
+.site-logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .site-logo {
+        font-size: 17px;
+    }
+
+    .site-logo img {
+        width: 42px;
+        height: 42px;
+    }
+}
 </style>
 </head>
 
@@ -129,6 +156,11 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
 </a>
 
 <nav>
+  <a href="index.html" class="site-logo">
+    <img src="stepahead-favicon-transparent.png"
+         alt="StepAhead Robotics Logo">
+    <span>StepAhead Robotics</span>
+</a>
 <a class="active" href="index.html">Home</a>
 <a href="about.html">About</a>
 <a href="courses.html">Courses</a>
