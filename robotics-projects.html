@@ -65,14 +65,14 @@ footer{background:#0b1430;color:#d8e0fb;padding:25px 0;font-size:13px;margin-top
 </style>
 </head>
 <body>
-<div class="top"><div class="container">stepAheadRobotics • Robotics Projects <span style="float:right">₹99 per project</span></div></div>
+<div class="top"><div class="container">stepAheadRobotics • Robotics Projects <span id="topPrice" style="float:right">Checking price…</span></div></div>
 <header><div class="container nav">
 <a class="brand" href="index.html">✦ stepAheadRobotics<small>ROBOTICS • AI • CODING</small></a>
 <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="courses.html">Courses</a><a href="robotics-classes.html">Robotics Classes</a><a href="ai-classes.html">AI Classes</a><a href="python-classes.html">Python Classes</a><a href="gallery.html">Gallery</a><a class="active" href="robotics-projects.html">Robotics Projects</a><a href="contact.html">Contact</a></nav>
 <a class="btn" href="contact.html">Book a Demo</a>
 </div></header>
 <main>
-<section class="hero"><div class="container"><span class="tag">LEARN • BUILD • EXPLORE</span><h1>Robotics <span>Projects</span></h1><p>Browse the project list and choose the project number in the enquiry form. Each project costs ₹99. Send your request through WhatsApp; after payment is confirmed, stepAheadRobotics will send you the project text file.</p></div></section>
+<section class="hero"><div class="container"><span class="tag">LEARN • BUILD • EXPLORE</span><h1>Robotics <span>Projects</span></h1><p>Browse the project list and choose the project number in the enquiry form. <span id="heroPrice">The project price will be shown in your local currency.</span> Send your request through WhatsApp; after payment is confirmed, stepAheadRobotics will send you the project text file.</p></div></section>
 <section><div class="container">
 <div class="center"><h2>Available Projects</h2><p class="note">"Explore our collection of robotics projects, showcasing practical learning, technical skills and innovative thinking through hands-on activities. Each project includes its name and description to help you understand what students create and learn."</p></div>
 <div id="projectList" class="project-list"></div>
@@ -98,203 +98,152 @@ footer{background:#0b1430;color:#d8e0fb;padding:25px 0;font-size:13px;margin-top
 </main>
 <footer><div class="container"><div><b>stepAheadRobotics</b><br>Learn • Create • Innovate</div><div>© 2026 stepAheadRobotics. All rights reserved.</div><div><a href="https://wa.me/919663511160">WhatsApp Enquiry</a></div><div class="policy-links"><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · <a href="refund-policy.html">Refund Policy</a></div></div></footer>
 <script>
-/* ================================================================
-   EDIT YOUR PROJECTS HERE.
-   Add, remove, or rename project objects. The form automatically
-   updates its project-number dropdown from this list.
-   Price is fixed at ₹99 per project.
-   Do not add private Google Drive links here: you will send the
-   project text file manually after confirming payment.
-   ================================================================ */
+/* Country-based pricing: India ₹99; other countries US$1.49. */
 const PROJECTS = [
-  {  name: "Bluetooth Voice Control Car",
-    description: "A robotic car controlled through voice commands from a smartphone using Bluetooth communication."
-  },
-  {
-    name: "Entry-Exit Using SONAR",
-    description: "An automatic people-counting system that detects entry and exit movements using an ultrasonic sensor."
-  },
-{
-    name: "House Door Open SONAR",
-    description: "An automatic door model that detects a person approaching using an ultrasonic sensor and opens the door."
-  },
-{
-    name: "Bluetooth Robot Car",
-    description: "A wireless robotic car controlled using Bluetooth commands from a mobile application."
-  },
-{
-    name: "Bluetooth Voice & Remote Car",
-    description: "A robot car that responds to voice commands received from a smartphone through Bluetooth."
-  },
-{
-    name: "LCD and Potentiometer Count 1–100",
-    description: "A digital counting project that displays numbers from 1 to 100 on an LCD using a potentiometer for input control."
-  },
-{
-    name: "Rain Dry Clothes ",
-    description: "An automatic clothes-protection system that detects rainfall and operates a servo-controlled shade to protect drying clothes."
-  },
-{
-    name: "Blind Man Stick",
-    description: "An electronic walking-stick prototype that detects nearby obstacles using an ultrasonic sensor and alerts the user through a buzzer."
-  },
-{
-    name: "Arduino IoT Cloud Motion Robotic Car",
-    description: "An IoT-based robotic car that can be monitored and controlled remotely through the Arduino IoT Cloud platform."
-  },
-{
-    name: "Car Parking with LDR and Buzzer",
-    description: "A parking assistance model that uses an LDR sensor to detect light changes and provides alerts through a buzzer."
-  },
-{
-    name: "Drying Clothes with Rain Sensor, LCD and DHT11",
-    description: "An automated clothes-drying system that detects rain and protects clothes using a motorized mechanism, with environmental information displayed on an LCD."
-  },
-{
-    name: "House Door Open & Close Using IR",
-    description: "An automatic door system that uses an IR sensor to detect a person and controls a servo motor to open and close the door."
-  },
-{
-    name: "Interactive Quiz Game",
-    description: "An electronic quiz system where users answer questions using buttons and receive feedback through an LCD or buzzer."
-  },
-{
-    name: "Smart Piggy Bank",
-    description: "An electronic savings box that detects deposited coins or objects and displays savings information digitally."
-  },
-{
-    name: "Speedometer",
-    description: "A digital speed-measuring system that uses a sensor to measure wheel rotation and displays the calculated speed."
-  },
-{
-    name: "Street Light Using LDR",
-    description: "An automatic street-light system that switches LEDs ON during darkness and OFF when sufficient daylight is available."
-  },
-{
-    name: "Toll Booth Using SONAR",
-    description: "An automatic toll-gate model that detects an approaching vehicle using an ultrasonic sensor and operates a gate using a servo motor."
-  },
-{
-    name: "Traffic Light Using Seven Segment Counter",
-    description: "A traffic signal model that controls red, yellow and green LEDs and displays the signal countdown using a seven-segment display."
-  },
-{
-    name: "Twinkle Song – Buzzer Potentiometer",
-    description: "A musical project that plays a simple melody using a buzzer, with a potentiometer for sound control or adjustment."
-  },
-{
-    name: "Water Alerting System with 3 LED",
-    description: "A water-level monitoring system that uses sensors and three LEDs to indicate low, medium and high water levels."
-  },
-{
-    name: "Step Counter – Fitness Tracker",
-    description: "A basic fitness tracker that detects walking movements, counts steps and displays the step count digitally."
-  },
-
-
-
+  { name: "Bluetooth Voice Control Car", description: "A robotic car controlled through voice commands from a smartphone using Bluetooth communication." },
+  { name: "Entry-Exit Using SONAR", description: "An automatic people-counting system that detects entry and exit movements using an ultrasonic sensor." },
+  { name: "House Door Open SONAR", description: "An automatic door model that detects a person approaching using an ultrasonic sensor and opens the door." },
+  { name: "Bluetooth Robot Car", description: "A wireless robotic car controlled using Bluetooth commands from a mobile application." },
+  { name: "Bluetooth Voice & Remote Car", description: "A robot car that responds to voice commands received from a smartphone through Bluetooth." },
+  { name: "LCD and Potentiometer Count 1–100", description: "A digital counting project that displays numbers from 1 to 100 on an LCD using a potentiometer for input control." },
+  { name: "Rain Dry Clothes ", description: "An automatic clothes-protection system that detects rainfall and operates a servo-controlled shade to protect drying clothes." },
+  { name: "Blind Man Stick", description: "An electronic walking-stick prototype that detects nearby obstacles using an ultrasonic sensor and alerts the user through a buzzer." },
+  { name: "Arduino IoT Cloud Motion Robotic Car", description: "An IoT-based robotic car that can be monitored and controlled remotely through the Arduino IoT Cloud platform." },
+  { name: "Car Parking with LDR and Buzzer", description: "A parking assistance model that uses an LDR sensor to detect light changes and provides alerts through a buzzer." },
+  { name: "Drying Clothes with Rain Sensor, LCD and DHT11", description: "An automated clothes-drying system that detects rain and protects clothes using a motorized mechanism, with environmental information displayed on an LCD." },
+  { name: "House Door Open & Close Using IR", description: "An automatic door system that uses an IR sensor to detect a person and controls a servo motor to open and close the door." },
+  { name: "Interactive Quiz Game", description: "An electronic quiz system where users answer questions using buttons and receive feedback through an LCD or buzzer." },
+  { name: "Smart Piggy Bank", description: "An electronic savings box that detects deposited coins or objects and displays savings information digitally." },
+  { name: "Speedometer", description: "A digital speed-measuring system that uses a sensor to measure wheel rotation and displays the calculated speed." },
+  { name: "Street Light Using LDR", description: "An automatic street-light system that switches LEDs ON during darkness and OFF when sufficient daylight is available." },
+  { name: "Toll Booth Using SONAR", description: "An automatic toll-gate model that detects an approaching vehicle using an ultrasonic sensor and operates a gate using a servo motor." },
+  { name: "Traffic Light Using Seven Segment Counter", description: "A traffic signal model that controls red, yellow and green LEDs and displays the signal countdown using a seven-segment display." },
+  { name: "Twinkle Song – Buzzer Potentiometer", description: "A musical project that plays a simple melody using a buzzer, with a potentiometer for sound control or adjustment." },
+  { name: "Water Alerting System with 3 LED", description: "A water-level monitoring system that uses sensors and three LEDs to indicate low, medium and high water levels." },
+  { name: "Step Counter – Fitness Tracker", description: "A basic fitness tracker that detects walking movements, counts steps and displays the step count digitally." }
 ];
-const WHATSAPP_NUMBER = "919663511160"; // WhatsApp destination number, country code included.
-const PRICE = 99;
-const list = document.getElementById('projectList');
-const projectChoice = document.getElementById('projectChoice');
-function waLink(message){return 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);}
-PROJECTS.forEach((project, index) => {
-    const number = index + 1;
 
-    const card = document.createElement('article');
-    card.className = 'project';
+const WHATSAPP_NUMBER = "919663511160";
+let PRICE = 99;
+let CURRENCY_SYMBOL = "₹";
+const list = document.getElementById("projectList");
+const projectChoice = document.getElementById("projectChoice");
 
-    const badge = document.createElement('span');
-    badge.className = 'project-number';
-    badge.textContent = 'PROJECT ' + String(number).padStart(2, '0');
+function waLink(message) {
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+}
 
-    const title = document.createElement('h3');
-    title.textContent = project.name;
+function formatPrice(amount) {
+    return CURRENCY_SYMBOL === "$" ? "$" + amount.toFixed(2) : "₹" + amount;
+}
 
-    const desc = document.createElement('p');
-    desc.textContent = project.description;
+async function detectVisitorCountry() {
+    try {
+        const response = await fetch("https://ipapi.co/json/", { cache: "no-store" });
+        if (!response.ok) throw new Error("Country lookup failed");
+        const data = await response.json();
 
-    const price = document.createElement('div');
-    price.className = 'price';
-    price.textContent = '₹' + PRICE;
-
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'btn light';
-    button.textContent = 'Select this project';
-
-    button.addEventListener('click', () => {
-        const option = projectChoice.querySelector(
-            'option[value="' + number + '"]'
-        );
-
-        if (option) {
-            option.selected = !option.selected;
-            document.getElementById('projectEnquiry')
-                .scrollIntoView({ behavior: 'smooth' });
+        if (data.country_code === "IN") {
+            PRICE = 99;
+            CURRENCY_SYMBOL = "₹";
+        } else {
+            PRICE = 1.49;
+            CURRENCY_SYMBOL = "$";
         }
+    } catch (error) {
+        // If the country lookup is unavailable, default to the India price.
+        PRICE = 99;
+        CURRENCY_SYMBOL = "₹";
+    }
+}
+
+function renderProjects() {
+    document.getElementById("topPrice").textContent = formatPrice(PRICE) + " per project";
+    document.getElementById("heroPrice").textContent = "Each project costs " + formatPrice(PRICE) + ".";
+
+    PROJECTS.forEach((project, index) => {
+        const number = index + 1;
+        const card = document.createElement("article");
+        card.className = "project";
+
+        const badge = document.createElement("span");
+        badge.className = "project-number";
+        badge.textContent = "PROJECT " + String(number).padStart(2, "0");
+
+        const title = document.createElement("h3");
+        title.textContent = project.name;
+
+        const desc = document.createElement("p");
+        desc.textContent = project.description;
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = formatPrice(PRICE);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn light";
+        button.textContent = "Select this project";
+        button.addEventListener("click", () => {
+            const option = projectChoice.querySelector('option[value="' + number + '"]');
+            if (option) {
+                option.selected = !option.selected;
+                document.getElementById("projectEnquiry").scrollIntoView({ behavior: "smooth" });
+            }
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        actions.append(button);
+        card.append(badge, title, desc, price, actions);
+        list.append(card);
+
+        const option = document.createElement("option");
+        option.value = String(number);
+        option.textContent = "Project " + String(number).padStart(2, "0") + " – " + project.name;
+        projectChoice.append(option);
     });
+}
 
-    const actions = document.createElement('div');
-    actions.className = 'actions';
-    actions.append(button);
-
-    card.append(badge, title, desc, price, actions);
-    list.append(card);
-
-    const option = document.createElement('option');
-    option.value = String(number);
-    option.textContent = 'Project ' +
-        String(number).padStart(2, '0') + ' – ' + project.name;
-
-    projectChoice.append(option);
-});
-
-document.getElementById('enquiryForm').addEventListener('submit', function(event) {
+document.getElementById("enquiryForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const name = document.getElementById('customerName').value.trim();
-    const phone = document.getElementById('customerWhatsApp').value.trim();
-
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerWhatsApp").value.trim();
     const selectedProjects = [...projectChoice.selectedOptions]
         .map(option => Number(option.value))
         .filter(number => number >= 1 && number <= PROJECTS.length);
-
-    const extra = document.getElementById('customerMessage').value.trim();
+    const extra = document.getElementById("customerMessage").value.trim();
 
     if (!name || !phone || selectedProjects.length === 0) {
-        alert('Please enter your details and select at least one project.');
+        alert("Please enter your details and select at least one project.");
         return;
     }
 
-    const projectNames = selectedProjects.map(number => {
-        const project = PROJECTS[number - 1];
-
-        return 'Project ' + String(number).padStart(2, '0') +
-            ' – ' + project.name;
-    });
-
+    const projectNames = selectedProjects.map(number =>
+        "Project " + String(number).padStart(2, "0") + " – " + PROJECTS[number - 1].name
+    );
     const totalProjects = selectedProjects.length;
     const totalAmount = totalProjects * PRICE;
 
     let message =
-        'Hello stepAheadRobotics, I would like to request robotics projects.\n\n' +
-        'Name: ' + name + '\n' +
-        'My WhatsApp number: ' + phone + '\n\n' +
-        'Selected Projects: ' + projectNames.join(', ') + '\n\n' +
-        'Number of projects selected: ' + totalProjects + '\n' +
-        'Price per project: ₹' + PRICE + '\n' +
-        'Total Amount: ₹' + totalAmount + '\n\n' +
-        'Please share the payment instructions.';
+        "Hello stepAheadRobotics, I would like to request robotics projects.\n\n" +
+        "Name: " + name + "\n" +
+        "My WhatsApp number: " + phone + "\n\n" +
+        "Selected Projects: " + projectNames.join(", ") + "\n\n" +
+        "Number of projects selected: " + totalProjects + "\n" +
+        "Price per project: " + formatPrice(PRICE) + "\n" +
+        "Total Amount: " + formatPrice(totalAmount) + "\n\n" +
+        "Please share the payment instructions.";
 
-    if (extra) {
-        message += '\n\nAdditional Message: ' + extra;
-    }
+    if (extra) message += "\n\nAdditional Message: " + extra;
+    window.open(waLink(message), "_blank");
+    document.getElementById("formStatus").style.display = "block";
+});
 
-    window.open(waLink(message), '_blank');
-
-    document.getElementById('formStatus').style.display = 'block';
-});</script>
+(async function initializePage() {
+    await detectVisitorCountry();
+    renderProjects();
+})();</script>
 </body>
 </html>
