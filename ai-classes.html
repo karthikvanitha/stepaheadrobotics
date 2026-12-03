@@ -2,6 +2,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" type="image/png" href="/stepahead-favicon-transparent.png">
+<link rel="shortcut icon" href="/stepahead-favicon-transparent.ico">
+
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TC8N67XV"></script>
   <script>
@@ -110,6 +113,33 @@
   .policy-links{width:100%;padding-top:8px;border-top:1px solid #34405e}.policy-links a{margin-right:8px;text-decoration:underline}
   @media(max-width:850px){.levels{grid-template-columns:1fr 1fr}.nav{padding:12px 0}nav{gap:10px}}
   @media(max-width:520px){.levels{grid-template-columns:1fr}.banner{padding:45px 0}.top span{float:none!important;display:block}}
+ .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    color: #1565c0;
+    white-space: nowrap;
+}
+
+.site-logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .site-logo {
+        font-size: 17px;
+    }
+
+    .site-logo img {
+        width: 42px;
+        height: 42px;
+    }
+}
   </style>
 </head>
 
@@ -129,6 +159,11 @@
     </a>
 
     <nav aria-label="Main navigation">
+      <a href="index.html" class="site-logo">
+    <img src="stepahead-favicon.png" alt="StepAhead Robotics Logo">
+    <span>StepAhead Robotics</span>
+</a>
+
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="courses.html">Courses</a>
